@@ -1,3 +1,6 @@
+# Dirección antigua de Netlify -> dominio propio (3/12/2026)
+https://corteweb.netlify.app/* https://cortedemanga.es/:splat 301!
+
 # carta.cortedemanga.es (el QR de las mesas): cuando el subdominio apunte a este sitio, lleva a la carta
 https://carta.cortedemanga.es/*  https://cortedemanga.es/carta/:splat  301!
 # Direcciones de la web anterior: siguen funcionando (Google Ads, enlaces guardados)
