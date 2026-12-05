@@ -83,7 +83,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;600&display=swap"></noscript>
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/styles.css">
 
   <style>
     :root { --grid-color: rgba(235,235,235,0.15); }
@@ -356,7 +356,7 @@
   <main class="col-span-2">
 
     <!-- HERO -->
-    <section class="px-6 md:px-12 py-20 border-b-grid relative" style="background-image:url('img/hero-collage.jpg');background-size:cover;background-position:center;">
+    <section class="px-6 md:px-12 py-20 border-b-grid relative" style="background-image:url('/img/hero-collage.jpg');background-size:cover;background-position:center;">
       <div style="position:absolute;inset:0;background:rgba(5,5,5,0.72);"></div>
       <div class="relative z-10">
         <p class="font-body text-xs uppercase tracking-widest text-fgLight/50 mb-6">
@@ -592,7 +592,7 @@
     </div>
 
     <!-- BANDA VISUAL -->
-    <section class="visual-band border-b-grid" style="background-image:url('img/carrillera.webp')">
+    <section class="visual-band border-b-grid" style="background-image:url('/img/carrillera.webp')">
       <div class="relative z-10 p-8 md:p-16 w-full">
         <p class="font-body text-[10px] uppercase tracking-widest text-accent mb-4" data-i18n="grupos_desde_4">Desde 4 personas</p>
         <h2 class="font-display font-extrabold uppercase text-fgLight mb-4 g-leading-tight" style="font-size:clamp(2rem,6vw,5rem)">
@@ -708,11 +708,11 @@
 <!-- Language Selector FAB -->
 <div class="fixed bottom-6 left-6 md:bottom-10 md:left-10 z-[100] flex flex-col gap-1 text-[10px] uppercase tracking-widest font-body bg-bgDark border border-fgLight px-3 py-2 text-fgLight/50 group hover:border-accent transition-colors">
   <div class="flex gap-3">
-    <button type="button" onclick="setLanguage('es')" aria-label="Español" class="lang-btn hover:text-fgLight transition-colors" data-lang="es">ES</button>
+    <a href="/grupos" hreflang="es" data-lang-switch aria-label="Español" class="lang-btn no-underline hover:text-fgLight transition-colors" data-lang="es">ES</a>
     <span>|</span>
-    <button type="button" onclick="setLanguage('en')" aria-label="English" class="lang-btn hover:text-fgLight transition-colors" data-lang="en">EN</button>
+    <a href="/en/grupos" hreflang="en" data-lang-switch aria-label="English" class="lang-btn no-underline hover:text-fgLight transition-colors" data-lang="en">EN</a>
     <span>|</span>
-    <button type="button" onclick="setLanguage('ca')" aria-label="Català" class="lang-btn hover:text-fgLight transition-colors" data-lang="ca">CA</button>
+    <a href="/ca/grupos" hreflang="ca" data-lang-switch aria-label="Català" class="lang-btn no-underline hover:text-fgLight transition-colors" data-lang="ca">CA</a>
   </div>
 </div>
 
@@ -723,7 +723,7 @@
   <span class="font-body text-xs uppercase tracking-[0.2em] font-bold md:hidden">Reservar grupo</span>
 </a>
 
-<script src="traducciones.js"></script>
+<script src="/traducciones.js"></script>
 <script>
   // Tracking centralizado de conversión (Google Ads + evento GA4 con etiqueta del CTA)
   function trackReserva(label) {
@@ -733,9 +733,9 @@
     }
   }
 
-  let currentLang = 'es';
-  const browserLang = navigator.language.slice(0, 2);
-  if (['es', 'en', 'ca'].includes(browserLang)) currentLang = browserLang;
+  // El idioma lo manda la URL (/grupos, /en/grupos, /ca/grupos), no el navegador.
+  let currentLang = document.documentElement.lang || 'es';
+  if (!['es', 'en', 'ca'].includes(currentLang)) currentLang = 'es';
 
   function setLanguage(lang) {
     document.documentElement.lang = lang;
@@ -755,14 +755,8 @@
         if (DICT[lang][key]) el.innerHTML = DICT[lang][key];
       });
     }
-    try { localStorage.setItem('lang', lang); } catch(e) {}
   }
 
-  // Restaurar idioma guardado
-  try {
-    const saved = localStorage.getItem('lang');
-    if (saved && ['es','en','ca'].includes(saved)) currentLang = saved;
-  } catch(e) {}
   setLanguage(currentLang);
 
   // Precarga iframe reservas
